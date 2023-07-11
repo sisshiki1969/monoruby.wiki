@@ -1,16 +1,17 @@
 ### test code
 ```ruby
-def fib(x)
-  if x<3 then
-      1
+def fib n
+  if n < 3
+    1
   else
-      fib(x-1)+fib(x-2)
+    fib(n-1) + fib(n-2)
   end
-end;
-fib(40)
+end
+
+puts fib(34)
 ```
 ### execution time
-```
+```sh
 ❯ time target/release/monoruby test.rb
 real    0m1.136s
 user    0m1.135s
@@ -21,102 +22,133 @@ user    0m5.187s
 sys     0m0.038s
 ```
 ### bytecode
-```
-FuncId(2) name:fib args:["x"]
-:00000 #0 = L0 < 3:i16
-:00001 condbr #0 =>:00008
-:00002 #0 = L0 - 1:i16
-:00003 #0 = call fib(#0; 1)
-:00004 #1 = L0 - 2:i16
-:00005 #1 = call fib(#1; 1)
-:00006 #0 = #0 + #1
-:00007 br =>:00009
-:00008 #0 = 1
-:00009 ret #0
+```text
+------------------------------------
+<fib> /home/monochrome/monoruby/benchmark/app_fib.rb:1
++:00000 init_method reg:3 arg:1 req:1 opt:0 rest:false block:None stack_offset:5
+ :00001 _%2 = %1 < 3: i16
+ :00002 condnotbr _%2 =>:00005
++:00003 %2 = 1: i32
+ :00004 ret %2
++:00005 %2 = %1 - 1: i16
+ :00006 %2 = %0.fib(%2;1)
+ :00008 %3 = %1 - 2: i16
+ :00009 %3 = %0.fib(%3;1)
+ :00011 %2 = %2 + %3
+ :00012 ret %2
 ------------------------------------
 ```
 ### JIT-compiled assembly
-```
-   0:   55                      push   rbp
-   1:   48 89 e5                mov    rbp,rsp
-   4:   48 81 ec 10 00 00 00    sub    rsp,0x10
-   b:   48 c7 45 f8 51 00 00    mov    QWORD PTR [rbp-0x8],0x51
-  12:   00 
-  13:   48 8b 45 f8             mov    rax,QWORD PTR [rbp-0x8]
-  17:   48 89 44 24 e8          mov    QWORD PTR [rsp-0x18],rax
-  1c:   e8 0d 00 00 00          call   0x2e
-  21:   48 89 45 f8             mov    QWORD PTR [rbp-0x8],rax
-  25:   48 8b 45 f8             mov    rax,QWORD PTR [rbp-0x8]
-  29:   48 89 ec                mov    rsp,rbp
-  2c:   5d                      pop    rbp
-  2d:   c3                      ret    
-  2e:   55                      push   rbp
-  2f:   48 89 e5                mov    rbp,rsp
-  32:   48 81 ec 20 00 00 00    sub    rsp,0x20
-  39:   48 8b 7d f8             mov    rdi,QWORD PTR [rbp-0x8]
-  3d:   48 c7 c6 03 00 00 00    mov    rsi,0x3
-  44:   48 b8 30 be b8 91 f9    movabs rax,0x55f991b8be30
-  4b:   55 00 00 
-  4e:   ff d0                   call   rax
-  50:   48 89 45 f0             mov    QWORD PTR [rbp-0x10],rax
-  54:   48 81 7d f0 14 00 00    cmp    QWORD PTR [rbp-0x10],0x14
-  5b:   00 
-  5c:   0f 85 e5 00 00 00       jne    0x147
-  62:   48 8b 7d f8             mov    rdi,QWORD PTR [rbp-0x8]
-  66:   48 c7 c6 01 00 00 00    mov    rsi,0x1
-  6d:   48 89 f8                mov    rax,rdi
-  70:   48 81 e0 01 00 00 00    and    rax,0x1
-  77:   0f 84 0e 00 00 00       je     0x8b
-  7d:   48 d1 e6                shl    rsi,1
-  80:   48 29 f7                sub    rdi,rsi
-  83:   48 89 f8                mov    rax,rdi
-  86:   e9 0c 00 00 00          jmp    0x97
-  8b:   48 b8 b0 9f b8 91 f9    movabs rax,0x55f991b89fb0
-  92:   55 00 00 
-  95:   ff d0                   call   rax
-  97:   48 89 45 f0             mov    QWORD PTR [rbp-0x10],rax
-  9b:   48 8b 45 f0             mov    rax,QWORD PTR [rbp-0x10]
-  9f:   48 89 44 24 e8          mov    QWORD PTR [rsp-0x18],rax
-  a4:   e8 85 ff ff ff          call   0x2e
-  a9:   48 89 45 f0             mov    QWORD PTR [rbp-0x10],rax
-  ad:   48 8b 7d f8             mov    rdi,QWORD PTR [rbp-0x8]
-  b1:   48 c7 c6 02 00 00 00    mov    rsi,0x2
-  b8:   48 89 f8                mov    rax,rdi
-  bb:   48 81 e0 01 00 00 00    and    rax,0x1
-  c2:   0f 84 0e 00 00 00       je     0xd6
-  c8:   48 d1 e6                shl    rsi,1
-  cb:   48 29 f7                sub    rdi,rsi
-  ce:   48 89 f8                mov    rax,rdi
-  d1:   e9 0c 00 00 00          jmp    0xe2
-  d6:   48 b8 b0 9f b8 91 f9    movabs rax,0x55f991b89fb0
-  dd:   55 00 00 
-  e0:   ff d0                   call   rax
-  e2:   48 89 45 e8             mov    QWORD PTR [rbp-0x18],rax
-  e6:   48 8b 45 e8             mov    rax,QWORD PTR [rbp-0x18]
-  ea:   48 89 44 24 e8          mov    QWORD PTR [rsp-0x18],rax
-  ef:   e8 3a ff ff ff          call   0x2e
-  f4:   48 89 45 e8             mov    QWORD PTR [rbp-0x18],rax
-  f8:   48 8b 7d f0             mov    rdi,QWORD PTR [rbp-0x10]
-  fc:   48 8b 75 e8             mov    rsi,QWORD PTR [rbp-0x18]
- 100:   48 89 f8                mov    rax,rdi
- 103:   48 81 e0 01 00 00 00    and    rax,0x1
- 10a:   0f 84 22 00 00 00       je     0x132
- 110:   48 89 f0                mov    rax,rsi
- 113:   48 81 e0 01 00 00 00    and    rax,0x1
- 11a:   0f 84 12 00 00 00       je     0x132
- 120:   48 81 ef 01 00 00 00    sub    rdi,0x1
- 127:   48 01 f7                add    rdi,rsi
- 12a:   48 89 f8                mov    rax,rdi
- 12d:   e9 0c 00 00 00          jmp    0x13e
- 132:   48 b8 60 91 b8 91 f9    movabs rax,0x55f991b89160
- 139:   55 00 00 
- 13c:   ff d0                   call   rax
- 13e:   48 89 45 f0             mov    QWORD PTR [rbp-0x10],rax
- 142:   e9 08 00 00 00          jmp    0x14f
- 147:   48 c7 45 f0 03 00 00    mov    QWORD PTR [rbp-0x10],0x3
- 14e:   00 
- 14f:   48 8b 45 f0             mov    rax,QWORD PTR [rbp-0x10]
- 153:   48 89 ec                mov    rsp,rbp
- 156:   5d                      pop    rbp
- 157:   c3                      ret    
+```text
+==> start whole compile: <fib> FuncId(218) self_class:Object start:[:00000] /home/monochrome/monoruby/benchmark/app_fib.rb:1
+offset:Pos(19704) code: 501 bytes  data: 0 bytes
+  00000: push   rbp
+  00001: mov    rbp,rsp
+  00004: sub    rsp,0x50
+  00008: mov    QWORD PTR [r14-0x40],0x4
+  00010: mov    QWORD PTR [r14-0x48],0x4
+:00000 init_method reg:3 arg:1 req:1 opt:0 rest:false block:None stack_offset:5
+:00001 _%2 = %1 < 3: i16                    [Integer][Integer]
+  00018: mov    rdi,QWORD PTR [r14-0x38]
+  0001c: test   rdi,0x1
+  00023: je     0x3b54e
+  00029: cmp    rdi,0x7
+  0002d: jge    0x3c
+:00002 condnotbr _%2 =>:00005
+:00003 %2 = 1: i32
+:00004 ret %2
+  00033: mov    rax,0x3
+  0003a: leave  
+  0003b: ret    
+:00005 %2 = %1 - 1: i16                     [Integer][Integer]
+  0003c: mov    rdi,QWORD PTR [r14-0x38]
+  00040: test   rdi,0x1
+  00047: je     0x3b55d
+  0004d: sub    rdi,0x2
+  00051: jo     0x3b55d
+  00057: mov    QWORD PTR [r14-0x40],rdi
+:00006 %2 = %0.fib(%2;1)                    [Object]
+  0005b: cmp    DWORD PTR [rip+0xfffffffffffffb62],0xf        # 0xfffffbc4
+  00062: je     0x77
+  00068: movabs rdi,0x1170000000c
+  00072: jmp    0x3b56c
+  00077: cmp    DWORD PTR [rip+0xfffffffffffffb52],0x0        # 0xfffffbd0
+  0007e: jne    0x3b57b
+  00084: mov    QWORD PTR [rsp-0x28],0x0
+  0008d: mov    rax,QWORD PTR [r14-0x30]
+  00091: mov    QWORD PTR [rsp-0x40],rax
+  00096: mov    rax,QWORD PTR [r14-0x40]
+  0009a: mov    QWORD PTR [rsp-0x48],rax
+  0009f: mov    rdi,0x1
+  000a6: mov    QWORD PTR [rsp-0x38],0x0
+  000af: movabs rax,0x10004000000da
+  000b9: mov    QWORD PTR [rsp-0x30],rax
+  000be: movabs r13,0x560698c3a170
+  000c8: mov    rdi,QWORD PTR [rbx]
+  000cb: lea    rsi,[rsp-0x18]
+  000d0: mov    QWORD PTR [rsi],rdi
+  000d3: mov    QWORD PTR [rbx],rsi
+  000d6: lea    r14,[rsp-0x10]
+  000db: mov    QWORD PTR [r14-0x10],r14
+  000df: call   0x3b4c8
+  000e4: lea    r14,[rbp-0x8]
+  000e8: mov    QWORD PTR [rbx],r14
+  000eb: mov    r14,QWORD PTR [rbp-0x10]
+  000ef: test   rax,rax
+  000f2: je     0x3b592
+  000f8: mov    QWORD PTR [r14-0x40],rax
+:00007 
+:00008 %3 = %1 - 2: i16                     [Integer][Integer]
+  000fc: mov    rdi,QWORD PTR [r14-0x38]
+  00100: test   rdi,0x1
+  00107: je     0x3b5a1
+  0010d: sub    rdi,0x4
+  00111: jo     0x3b5a1
+  00117: mov    QWORD PTR [r14-0x48],rdi
+:00009 %3 = %0.fib(%3;1)                    [Object]
+  0011b: cmp    DWORD PTR [rip+0xfffffffffffffaa2],0xf        # 0xfffffbc4
+  00122: je     0x137
+  00128: movabs rdi,0x1170000000c
+  00132: jmp    0x3b5b0
+  00137: cmp    DWORD PTR [rip+0xfffffffffffffa92],0x0        # 0xfffffbd0
+  0013e: jne    0x3b5bf
+  00144: mov    QWORD PTR [rsp-0x28],0x0
+  0014d: mov    rax,QWORD PTR [r14-0x30]
+  00151: mov    QWORD PTR [rsp-0x40],rax
+  00156: mov    rax,QWORD PTR [r14-0x48]
+  0015a: mov    QWORD PTR [rsp-0x48],rax
+  0015f: mov    rdi,0x1
+  00166: mov    QWORD PTR [rsp-0x38],0x0
+  0016f: movabs rax,0x10004000000da
+  00179: mov    QWORD PTR [rsp-0x30],rax
+  0017e: movabs r13,0x560698c3a170
+  00188: mov    rdi,QWORD PTR [rbx]
+  0018b: lea    rsi,[rsp-0x18]
+  00190: mov    QWORD PTR [rsi],rdi
+  00193: mov    QWORD PTR [rbx],rsi
+  00196: lea    r14,[rsp-0x10]
+  0019b: mov    QWORD PTR [r14-0x10],r14
+  0019f: call   0x3b4c8
+  001a4: lea    r14,[rbp-0x8]
+  001a8: mov    QWORD PTR [rbx],r14
+  001ab: mov    r14,QWORD PTR [rbp-0x10]
+  001af: test   rax,rax
+  001b2: je     0x3b5d6
+  001b8: mov    QWORD PTR [r14-0x48],rax
+:00010 
+:00011 %2 = %2 + %3                         [Integer][Integer]
+  001bc: mov    rdi,QWORD PTR [r14-0x40]
+  001c0: mov    rsi,QWORD PTR [r14-0x48]
+  001c4: test   rdi,0x1
+  001cb: je     0x3b5e5
+  001d1: test   rsi,0x1
+  001d8: je     0x3b5e5
+  001de: sub    rdi,0x1
+  001e2: add    rdi,rsi
+  001e5: jo     0x3b5e5
+  001eb: mov    QWORD PTR [r14-0x40],rdi
+:00012 ret %2
+  001ef: mov    rax,QWORD PTR [r14-0x40]
+  001f3: leave  
+  001f4: ret    
 ```
