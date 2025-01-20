@@ -1,4 +1,4 @@
-## test code
+## sample code
 
 ```ruby
 def fib n
