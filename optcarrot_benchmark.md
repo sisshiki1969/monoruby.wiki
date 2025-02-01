@@ -1,19 +1,6 @@
 ## Optcarrot Benchmark
 
-### machine spec
-
-- Architecture: x86_64
-- CPU(s): 32
-  - Model name: 13th Gen Intel(R) Core(TM) i9-13900HX
-  - Thread(s) per core: 2
-  - Core(s) per socket: 16
-- Caches (sum of all):
-  - L1d: 768 KiB (16 instances)
-  - L1i: 512 KiB (16 instances)
-  - L2: 32 MiB (16 instances)
-  - L3: 36 MiB (1 instance)
-
-### benchmark results
+### results
 
 Several Ruby implementations described below were measured by [optcarrot](https://github.com/mame/optcarrot) benchmark.
 
@@ -33,3 +20,16 @@ Several Ruby implementations described below were measured by [optcarrot](https:
 ##### with --opt option (self-rewriting optimization mode)
 
 ![optcarrot_fps_history](./img/optcarrot_fps_history_opt.png)
+
+### machine spec
+
+- Architecture: x86_64
+- CPU(s): 32
+  - Model name: 13th Gen Intel(R) Core(TM) i9-13900HX
+  - Thread(s) per core: 2
+  - Core(s) per socket: 16
+- Caches (sum of all):
+  - L1d: 768 KiB (16 instances)
+  - L1i: 512 KiB (16 instances)
+  - L2: 32 MiB (16 instances)
+  - L3: 36 MiB (1 instance)
