@@ -1,8 +1,7 @@
-## Build options for performance tuning
 
 Here is examples of output for build options that is useful for performance measurement and tuning.
 
-### sample code
+## sample code
 
 This is a sample code used in this section. Everyone loves Fibonacci.
 
@@ -18,7 +17,7 @@ end
 puts fib(34)
 ```
 
-### print bytecode (build with `--features emit-bc`)
+## print bytecode (build with `--features emit-bc`)
 
 Print bytecode instructions for methods and blocks.
 `BBx` means basic block ID.
@@ -44,7 +43,7 @@ ParamsInfo { required_num: 1, reqopt_num: 1, pos_num: 1, args_names: [Some(n)], 
     :00012 [02] ret %2
 ```
 
-### print JIT-compiled assembly (build with `--features emit-asm`)
+## print JIT-compiled assembly (build with `--features emit-asm`)
 
 Print JIT-compiled assembly with corresponding bytecode instructions and time required for compilation.
 `BBx` means basic block ID.

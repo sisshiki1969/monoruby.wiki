@@ -1,6 +1,3 @@
-## Optcarrot Benchmark
-
-### results
 
 Several Ruby implementations described below were measured by [optcarrot](https://github.com/mame/optcarrot) benchmark.
 
@@ -9,19 +6,19 @@ Several Ruby implementations described below were measured by [optcarrot](https:
 - truffleruby 24.0.1, like ruby 3.2.2, Oracle GraalVM Native [x86_64-linux]
 - monoruby: 3e348afd4141c40978342e67ad26d42dc0b8d2a7
 
-#### optcarrot benchmark
+## Benchmark results
 
 ![optcarrot_benchmark](./img/optcarrot_benchmark.png)
 
-#### optcarrot fps history (0-3000 frames)
+## fps history (0-3000 frames)
 
 ![optcarrot_fps_history](./img/optcarrot_fps_history.png)
 
-##### with --opt option (self-rewriting optimization mode)
+## with --opt option (self-rewriting optimization mode)
 
 ![optcarrot_fps_history](./img/optcarrot_fps_history_opt.png)
 
-### machine spec
+## Machine spec
 
 - Architecture: x86_64
 - CPU(s): 32

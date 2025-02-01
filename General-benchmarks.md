@@ -1,6 +1,5 @@
-## Benchmarks
 
-### results
+## Results of general benchmarks
 
 The graph shows the speed ratio against truffleruby for the benchmarks measured with [yjit-bench](https://github.com/Shopify/yjit-bench).
 
@@ -9,16 +8,16 @@ The higher, the better.
 ![micro_bench](./img/chart.png)
 
 
-### raw data
+## Raw data
 
 - measured by [yjit-bench](https://github.com/Shopify/yjit-bench) with '--rss --harness=harness-warmup' option.
 - benchmark codes are in [the official repo](https://github.com/ruby/ruby/tree/master/benchmark) and [plb2](https://github.com/attractivechaos/plb2).
 - execution time in milli-seconds and resident set size (RSS, memory usage) in MiB are shown.
 
-Rubies used:
-- monoruby: monoruby 0.3.0
-- yjit: ruby 3.4.1 (2024-12-25 revision 48d4efcb85) +YJIT +PRISM [x86_64-linux]
-- truffleruby-24.1.1: truffleruby 24.1.1, like ruby 3.2.4, Oracle GraalVM Native [x86_64-linux]
+- Rubies used:
+  - monoruby: monoruby 0.3.0
+  - yjit: ruby 3.4.1 (2024-12-25 revision 48d4efcb85) +YJIT +PRISM [x86_64-linux]
+  - truffleruby-24.1.1: truffleruby 24.1.1, like ruby 3.2.4, Oracle GraalVM Native [x86_64-linux]
 
 | bench         | monoruby (ms) | RSS (MiB) | yjit (ms) | RSS (MiB) | truffle (ms) | RSS (MiB) | monoruby/yjit | monoruby/truffle |
 | :------------ | ------------: | --------: | --------: | --------: | -----------: | --------: | ------------: | ---------------: |
@@ -33,11 +32,11 @@ Rubies used:
 | sudoku        |          41.6 |      23.9 |      88.8 |      14.9 |         17.5 |    1165.2 |         0.469 |            2.381 |
 | fib           |          16.7 |      23.5 |      17.4 |      15.0 |          8.8 |     483.4 |         0.960 |            1.895 |
 
-notes:
-- monoruby/yjit: ratio of monoruby/yjit time. Higher is better for yjit. Above 1 represents a speedup.
-- monoruby/truffle: ratio of monoruby/truffleruby-24.1.1 time. Higher is better for truffleruby. Above 1 represents a speedup.
+- notes:
+  - monoruby/yjit: ratio of monoruby/yjit time. Higher is better for yjit. Above 1 represents a speedup.
+  - monoruby/truffle: ratio of monoruby/truffleruby-24.1.1 time. Higher is better for truffleruby. Above 1 represents a speedup.
 
-### machine spec
+## Machine spec
 
 - Architecture: x86_64
 - CPU(s): 32
