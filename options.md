@@ -1,4 +1,10 @@
-## sample code
+## Build options for performance tuning
+
+Here is examples of output for build options that is useful for performance measurement and tuning.
+
+### sample code
+
+This is a sample code used in this section. Everyone loves Fibonacci.
 
 ```ruby
 def fib n
@@ -12,10 +18,12 @@ end
 puts fib(34)
 ```
 
-### bytecode (build with --features emit-bc)
+### print bytecode (build with `--features emit-bc`)
+
+Print bytecode instructions for methods and blocks.
+`BBx` means basic block ID.
 
 ```text
-------------------------------------
 <fib> /home/monochrome/monoruby/benchmark/app_fib.rb:1
 FuncId(1749) SIMPLE stack reg_num:5 local_vars:1 temp:3
 ParamsInfo { required_num: 1, reqopt_num: 1, pos_num: 1, args_names: [Some(n)], kw_names: [], kw_rest: None, block_param: None }
@@ -34,10 +42,12 @@ ParamsInfo { required_num: 1, reqopt_num: 1, pos_num: 1, args_names: [Some(n)], 
     :00009 [04] %3 = %0.fib(%3)
     :00011 [03] %2 = %2 + %3
     :00012 [02] ret %2
-------------------------------------
 ```
 
-### JIT-compiled assembly (build with --features emit-asm)
+### print JIT-compiled assembly (build with `--features emit-asm`)
+
+Print JIT-compiled assembly with corresponding bytecode instructions and time required for compilation.
+`BBx` means basic block ID.
 
 ```text
 ==> start whole compile: FuncId(1749) <Object#fib> self_class: #<Class:main> /home/monochrome/monoruby/benchmark/app_fib.rb:1

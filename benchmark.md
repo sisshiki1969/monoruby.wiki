@@ -1,26 +1,21 @@
-## Micro benchmarks
+## Benchmarks
 
-### machine spec
+### results
 
-- Architecture: x86_64
-- CPU(s): 32
-  - Model name: 13th Gen Intel(R) Core(TM) i9-13900HX
-  - Thread(s) per core: 2
-  - Core(s) per socket: 16
-- Caches (sum of all):
-  - L1d: 768 KiB (16 instances)
-  - L1i: 512 KiB (16 instances)
-  - L2: 32 MiB (16 instances)
-  - L3: 36 MiB (1 instance)
+The graph shows the speed ratio against truffleruby for the benchmarks measured with [yjit-bench](https://github.com/Shopify/yjit-bench).
 
-### micro benchmark
+The higher, the better.
+
+![micro_bench](./img/chart.png)
+
+
+### raw data
 
 - measured by [yjit-bench](https://github.com/Shopify/yjit-bench) with '--rss --harness=harness-warmup' option.
 - benchmark codes are in [the official repo](https://github.com/ruby/ruby/tree/master/benchmark) and [plb2](https://github.com/attractivechaos/plb2).
 - execution time in milli-seconds and resident set size (RSS, memory usage) in MiB are shown.
 
-#### Rubies
-
+Rubies used:
 - monoruby: monoruby 0.3.0
 - yjit: ruby 3.4.1 (2024-12-25 revision 48d4efcb85) +YJIT +PRISM [x86_64-linux]
 - truffleruby-24.1.1: truffleruby 24.1.1, like ruby 3.2.4, Oracle GraalVM Native [x86_64-linux]
@@ -38,9 +33,19 @@
 | sudoku        |          41.6 |      23.9 |      88.8 |      14.9 |         17.5 |    1165.2 |         0.469 |            2.381 |
 | fib           |          16.7 |      23.5 |      17.4 |      15.0 |          8.8 |     483.4 |         0.960 |            1.895 |
 
-Legend:
-
+notes:
 - monoruby/yjit: ratio of monoruby/yjit time. Higher is better for yjit. Above 1 represents a speedup.
 - monoruby/truffle: ratio of monoruby/truffleruby-24.1.1 time. Higher is better for truffleruby. Above 1 represents a speedup.
 
-![micro_bench](./img/chart.png)
+### machine spec
+
+- Architecture: x86_64
+- CPU(s): 32
+  - Model name: 13th Gen Intel(R) Core(TM) i9-13900HX
+  - Thread(s) per core: 2
+  - Core(s) per socket: 16
+- Caches (sum of all):
+  - L1d: 768 KiB (16 instances)
+  - L1i: 512 KiB (16 instances)
+  - L2: 32 MiB (16 instances)
+  - L3: 36 MiB (1 instance)
