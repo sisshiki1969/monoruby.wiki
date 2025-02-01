@@ -3,8 +3,7 @@
 
 # Benchmark results
 - [General benchmarks](General-benchmarks)
-- [Optcarrot](Optcarrot)
+- [Optcarrot benchmark](Optcarrot-benchmark)
 
 # Development
 - [Build options for performance tuning](Build-options-for-performance-tuning)
-```

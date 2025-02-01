@@ -1,6 +1,9 @@
+# How to install
+- [Build and Install](Build-and-Install)
+
 # Benchmark results
-- [General benchmarks](benchmark)
-- [Optcarrot](optcarrot_benchmark)
+- [General benchmarks](General-benchmarks)
+- [Optcarrot benchmark](Optcarrot-benchmark)
 
 # Development
-- [Build options for performance tuning](options)
+- [Build options for performance tuning](Build-options-for-performance-tuning)
